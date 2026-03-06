@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "protenix"
+version = "0.5.5"
+description = "A trainable PyTorch reproduction of AlphaFold 3."
+authors = [{ name = "ByteDance Inc.", email = "ai4s-bio@bytedance.com" }]
+license = { text = "Apache 2.0 License" }
+requires-python = ">=3.11"
+
+[tool.setuptools]
+py-modules = ["protenix"]
+
+[tool.setuptools.packages.find]
+include = ["protenix"]
+namespaces = false
+
+[project.urls]
+Homepage = "https://github.com/bytedance/Protenix"
+
+[project.scripts]
+protenix = "runner.batch_inference:protenix_cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+include = ["protenix/", "runner/", "scripts/"]
