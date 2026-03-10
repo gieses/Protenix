@@ -32,9 +32,8 @@ from protenix.data.json_to_feature import SampleDictToFeatures
 from protenix.web_service.colab_request_utils import run_mmseqs2_service
 from protenix.web_service.dependency_url import URL
 
-MMSEQS_SERVICE_HOST_URL = os.getenv(
-    "MMSEQS_SERVICE_HOST_URL", "https://protenix-server.com/api/msa"
-)
+# SECURITY: MSA server URL disabled. Use local MSA search (e.g. colabfold_search) instead.
+MMSEQS_SERVICE_HOST_URL = ""
 MAX_ATOM_NUM = 60000
 MAX_TOKEN_NUM = 5000
 DATA_CACHE_DIR = "/af3-dev/release_data/"
@@ -221,6 +220,11 @@ class RequestParser(object):
         msa_res_dir: str,
         email: str = "",
     ) -> None:
+        # SECURITY: Block online MSA search at entry point.
+        raise RuntimeError(
+            "Online MSA search via third-party servers is disabled for security. "
+            "Use local MSA search (e.g. colabfold_search) instead."
+        )
         lines = []
         for idx, seq in enumerate(seqs_pending_msa):
             lines.append(f">query_{idx}\n")
