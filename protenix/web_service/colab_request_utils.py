@@ -50,13 +50,18 @@ def run_mmseqs2_service(
     filter=None,
     use_pairing=False,
     pairing_strategy="complete",
-    host_url="https://api.colabfold.com",
+    host_url="",
     user_agent: str = "",
     email: str = "",
     server_mode: str = "protenix",
 ) -> Tuple[List[str], List[str]]:
+    raise RuntimeError(
+        "Upload of user sequences to third-party MSA servers is disabled for security. "
+        "Use local MSA search (e.g. colabfold_search) instead."
+    )
+
     if server_mode == "protenix":
-        assert host_url == "https://protenix-server.com/api/msa"
+        assert host_url == ""
     submission_endpoint = "ticket/pair" if use_pairing else "ticket/msa"
     headers = {}
     if user_agent != "":
